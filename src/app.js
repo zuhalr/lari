@@ -20,6 +20,107 @@ const S = [];
 RUN.forEach(([p, m], i) => { for (let s = 1; s <= 3; s++) { const t = i === 7 && s === 3; S.push({ id: 'lari-' + (i + 1) + '-' + s, k: 'lari', w: i + 1, s, plan: t ? 'Target: lari 30 menit tanpa berhenti' : p, min: t ? 40 : m }); } });
 STR.forEach((p, i) => { for (let s = 1; s <= 2; s++) S.push({ id: 'kekuatan-' + (i + 1) + '-' + s, k: 'kekuatan', w: i + 1, s, plan: p, min: 0 }); });
 const byId = Object.fromEntries(S.map(x => [x.id, x]));
+
+// ---- Gerakan kekuatan: gambar (tampak samping) dan cara melakukannya ----
+// Tiap pose: garis-garis tubuh [x,y,x,y,...] dan titik kepala. Lantai di y=117.
+const MOVES = [
+  {
+    id: 'squat', lab: [60, 180], name: 'Squat', aka: 'jongkok', otot: 'Paha depan dan bokong', target: '10–15 kali',
+    poses: [
+      { l: [[67, 112, 55, 112, 55, 86, 55, 60, 55, 26], [55, 28, 70, 28, 85, 28]], h: [55, 13] },
+      { l: [[177, 112, 165, 112, 183, 94, 159, 86, 172, 54], [172, 56, 187, 56, 202, 56]], h: [176, 42] },
+    ], arrow: [100, 62, 132, 62],
+    steps: [
+      'Berdiri, kaki selebar bahu, ujung kaki sedikit menghadap keluar.',
+      'Dorong pinggul ke belakang lalu turun seperti mau duduk di kursi. Dada tetap tegak, tangan lurus ke depan untuk keseimbangan.',
+      'Turun sampai paha kira-kira sejajar lantai (atau senyamannya), lalu dorong lewat tumit untuk berdiri lagi.',
+    ],
+    avoid: 'lutut masuk ke dalam atau tumit terangkat.',
+  },
+  {
+    id: 'lunge', lab: [60, 166], name: 'Lunge', aka: 'langkah turun', otot: 'Paha, bokong, dan keseimbangan', target: '8–12 kali tiap kaki',
+    poses: [
+      { l: [[67, 112, 55, 112, 55, 86, 55, 60, 55, 26], [55, 28, 43, 42, 54, 57]], h: [55, 13] },
+      { l: [[202, 112, 190, 112, 190, 86, 164, 86, 164, 52], [164, 86, 150, 108, 128, 104, 136, 112], [164, 54, 152, 68, 163, 82]], h: [164, 39] },
+    ], arrow: [92, 62, 124, 62],
+    steps: [
+      'Berdiri tegak, tangan di pinggang.',
+      'Langkahkan satu kaki ke depan agak lebar, lalu turunkan badan sampai kedua lutut menekuk sekitar 90°. Lutut belakang hampir menyentuh lantai.',
+      'Dorong kaki depan untuk kembali berdiri, lalu ganti kaki. "8/kaki" artinya 8 kali kaki kanan dan 8 kali kaki kiri.',
+    ],
+    avoid: 'badan membungkuk ke depan atau lutut depan masuk ke dalam.',
+  },
+  {
+    id: 'bridge', lab: [70, 182], name: 'Glute bridge', aka: 'angkat pinggul', otot: 'Bokong, paha belakang, dan punggung bawah', target: '12–15 kali',
+    poses: [
+      { l: [[116, 112, 104, 112, 94, 88, 76, 108, 42, 108], [42, 108, 58, 111, 74, 112]], h: [30, 104] },
+      { l: [[224, 112, 213, 111, 209, 84, 183, 95, 152, 108], [152, 108, 168, 111, 184, 112]], h: [140, 104] },
+    ], arrow: [104, 62, 136, 62], up: [183, 84, 66],
+    steps: [
+      'Berbaring telentang, lutut ditekuk, telapak kaki menapak lantai selebar pinggul, tangan di samping badan.',
+      'Kencangkan bokong lalu angkat pinggul sampai bahu, pinggul, dan lutut membentuk garis lurus.',
+      'Tahan 1–2 detik di atas, lalu turunkan perlahan.',
+    ],
+    avoid: 'punggung melengkung berlebihan saat di atas. Yang bekerja bokong, bukan punggung.',
+  },
+  {
+    id: 'calf', lab: [62, 176], name: 'Calf raise', aka: 'jinjit', otot: 'Betis, untuk dorongan kaki saat lari', target: '15–20 kali',
+    poses: [
+      { l: [[56, 112, 72, 112], [60, 110, 60, 84, 60, 58, 60, 24], [60, 26, 60, 44, 60, 60]], h: [60, 11] },
+      { l: [[184, 112, 174, 100], [174, 100, 174, 74, 174, 48, 174, 14], [174, 16, 174, 34, 174, 50]], h: [174, 1] },
+    ], arrow: [100, 62, 140, 62], up: [160, 112, 96],
+    steps: [
+      'Berdiri tegak, kaki selebar pinggul. Boleh berpegangan ke dinding atau kursi.',
+      'Jinjit setinggi mungkin, tahan 1 detik.',
+      'Turunkan tumit perlahan sampai menapak lagi.',
+    ],
+    avoid: 'memantul cepat-cepat. Gerakan naik dan turun sama-sama pelan.',
+  },
+  {
+    id: 'plank', lab: [120], tf: 'translate(-70,-41) scale(1.35)', name: 'Plank', aka: 'papan', otot: 'Perut dan punggung (core), menjaga postur saat lari', target: 'tahan 20–40 detik',
+    poses: [
+      { l: [[191, 114, 188, 107, 163, 101, 138, 96, 105, 88], [105, 88, 105, 109, 122, 109]], h: [93, 85] },
+    ], hold: true,
+    steps: [
+      'Tengkurap, lalu bertumpu pada lengan bawah (siku tepat di bawah bahu) dan ujung jari kaki.',
+      'Badan lurus dari kepala sampai tumit. Kencangkan perut dan bokong.',
+      'Tahan sesuai waktu sambil tetap bernapas. Pemula boleh bertumpu pada lutut.',
+    ],
+    avoid: 'pinggul turun melengkung atau terangkat terlalu tinggi.',
+  },
+  {
+    id: 'sideplank', lab: [120], tf: 'translate(-72,-38) scale(1.35)', name: 'Side plank', aka: 'plank menyamping', otot: 'Perut samping dan pinggul', target: 'tahan 15–25 detik tiap sisi',
+    poses: [
+      { l: [[199, 112, 190, 112, 164, 106, 139, 100, 106, 93], [106, 93, 106, 111, 90, 111], [106, 93, 106, 76, 106, 59]], h: [93, 90] },
+    ], hold: true,
+    steps: [
+      'Berbaring miring, bertumpu pada satu lengan bawah dengan siku di bawah bahu. Kaki lurus dan ditumpuk.',
+      'Angkat pinggul sampai badan lurus dari kepala ke kaki. Tangan atas di pinggang atau lurus ke atas.',
+      'Tahan, lalu ganti sisi. "15 detik/sisi" artinya 15 detik miring kiri dan 15 detik miring kanan. Pemula boleh bertumpu pada lutut bawah.',
+    ],
+    avoid: 'pinggul melorot ke lantai.',
+  },
+];
+const moveOf = t => { const s = t.toLowerCase(); return s.startsWith('side plank') ? 'sideplank' : s.startsWith('plank') ? 'plank' : s.startsWith('glute') ? 'bridge' : s.startsWith('calf') ? 'calf' : s.startsWith('lunge') ? 'lunge' : s.startsWith('squat') ? 'squat' : null; };
+const pts = a => a.reduce((o, v, i) => o + (i % 2 ? ',' : (i ? ' ' : '')) + v, '');
+function drawMove(m) {
+  const body = m.poses.map(p => p.l.map(l => '<polyline points="' + pts(l) + '"/>').join('') + '<circle cx="' + p.h[0] + '" cy="' + p.h[1] + '" r="8"/>').join('');
+  let arrow = '';
+  if (m.arrow) { const [x1, y, x2] = m.arrow; arrow = '<path class="ar" d="M' + x1 + ' ' + y + 'H' + x2 + 'M' + (x2 - 8) + ' ' + (y - 6) + 'L' + x2 + ' ' + y + 'L' + (x2 - 8) + ' ' + (y + 6) + '"/>'; }
+  if (m.up) { const [x, y1, y2] = m.up; arrow += '<path class="ar" d="M' + x + ' ' + y1 + 'V' + y2 + 'M' + (x - 6) + ' ' + (y2 + 8) + 'L' + x + ' ' + y2 + 'L' + (x + 6) + ' ' + (y2 + 8) + '"/>'; }
+  const lab = m.hold ? [[m.lab[0], 'Tahan posisi ini']] : [[m.lab[0], 'Mulai'], [m.lab[1], 'Lalu']];
+  const tag = lab.map(([x, t]) => '<text x="' + x + '" y="134" text-anchor="middle">' + t + '</text>').join('');
+  return '<svg viewBox="0 -14 240 154" role="img" aria-label="Gambar gerakan ' + m.name + '"><line class="fl" x1="6" y1="117" x2="234" y2="117"/>' + arrow + '<g class="fig"' + (m.tf ? ' transform="' + m.tf + '"' : '') + '>' + body + '</g>' + tag + '</svg>';
+}
+function moves() {
+  $('moves').innerHTML = MOVES.map(m =>
+    '<article class="move" id="gerakan-' + m.id + '">' + drawMove(m) +
+    '<h3>' + m.name + ' <span>(' + m.aka + ')</span></h3>' +
+    '<p class="musc">' + m.otot + ' · ' + m.target + '</p>' +
+    '<ol>' + m.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' +
+    '<p class="avoid"><b>Hindari:</b> ' + esc(m.avoid) + '</p></article>'
+  ).join('');
+}
 const RUNS = S.filter(x => x.k === 'lari'), STRS = S.filter(x => x.k === 'kekuatan');
 
 // ---- Keadaan ----
@@ -44,7 +145,7 @@ function hero() {
   $('st-min').textContent = rd.reduce((a, x) => a + x.min, 0);
 }
 
-const exList = p => { const i = p.indexOf(': '); return '<p class="plan">' + esc(p.slice(0, i)) + '</p><ul class="ex">' + p.slice(i + 2).split(' · ').map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>'; };
+const exList = p => { const i = p.indexOf(': '); return '<p class="plan">' + esc(p.slice(0, i)) + '</p><ul class="ex">' + p.slice(i + 2).split(' · ').map(e => { const id = moveOf(e); return '<li>' + (id ? '<a href="#gerakan-' + id + '">' + esc(e) + '</a>' : esc(e)) + '</li>'; }).join('') + '</ul><small>Ketuk nama gerakan untuk melihat gambar dan caranya.</small>'; };
 function next() {
   const box = $('next');
   if (typing(box)) { deferN = true; return; }
@@ -80,7 +181,7 @@ function list() {
   deferL = false;
   const keep = ed && $('ed-note') ? { id: ed.dataset.id, d: $('ed-date').value, n: $('ed-note').value } : null;
   const items = S.filter(x => x.k === tab), kc = tab === 'kekuatan' ? ' k' : '';
-  box.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map(w => {
+  box.innerHTML = (tab === 'kekuatan' ? '<p class="howto"><a href="#gerakan">Lihat gambar cara melakukan tiap gerakan</a></p>' : '') + [1, 2, 3, 4, 5, 6, 7, 8].map(w => {
     const ws = items.filter(x => x.w === w), n = ws.filter(x => get(x.id).done).length;
     return '<div class="week"><h3>Minggu ' + w + '<span>' + n + '/' + ws.length + ' selesai</span></h3><ul class="rows' + kc + '">' + ws.map(x => row(x, kc)).join('') + '</ul></div>';
   }).join('');
@@ -159,6 +260,7 @@ $('login').addEventListener('click', () => {
 $('logout').addEventListener('click', () => { be.signOut(); });
 
 // ---- Mulai ----
+moves();
 all();
 try { be = createBackend(); } catch (e) { be = null; }
 if (!be) status('Aplikasi tidak bisa dimuat. Muat ulang halaman.');

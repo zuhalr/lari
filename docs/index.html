@@ -109,6 +109,40 @@ textarea{width:100%;font-size:16px;border:1px solid var(--line);border-radius:12
 </div>
 </section>
 
+<section class="band" id="gerakan">
+<style>
+#gerakan{padding-top:0}
+#gerakan h2{font-size:clamp(28px,4vw,38px);font-weight:700;margin-bottom:8px}
+.lead{margin:0 0 18px;max-width:46em}
+.moves{display:grid;gap:16px}
+@media(min-width:680px){.moves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1040px){.moves{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.move{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px 18px;scroll-margin-top:16px}
+.move svg{display:block;width:100%;height:auto;background:light-dark(#eef3f9,#151c27);border-radius:12px;margin-bottom:12px}
+.move{--fg:light-dark(#24406b,#9db9e6)}
+.move .fig{fill:none;stroke:var(--fg);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.move .fig circle{fill:var(--fg);stroke:none}
+.move .fig polyline{vector-effect:non-scaling-stroke}
+.move .fl{stroke:var(--mut);stroke-width:2}
+.move .ar{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.move text{font:600 11px Barlow,sans-serif;fill:var(--mut)}
+.move h3{font-size:26px;font-weight:700}
+.move h3 span{font:500 16px Barlow,sans-serif;color:var(--mut)}
+.musc{margin:4px 0 8px;font-size:15px;font-weight:600}
+.move ol{margin:0;padding-left:20px}
+.move li{margin-bottom:4px}
+.avoid{margin:8px 0 0;font-size:15px;color:var(--mut)}
+.ex a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.howto{margin:0 0 16px}
+.howto a{color:inherit;font-weight:600}
+</style>
+<div class="wrap">
+  <h2>Cara melakukan gerakan kekuatan</h2>
+  <p class="lead">Satu set = keenam gerakan di bawah dilakukan berurutan, masing-masing sesuai jumlah di kartu sesi. Istirahat 30–60 detik, lalu ulangi sampai jumlah setnya terpenuhi. Gerak pelan dan terkontrol.</p>
+  <div class="moves" id="moves"></div>
+</div>
+</section>
+
 <section class="band" id="all">
 <style>
 #all{padding-top:0}
@@ -154,6 +188,6 @@ textarea{width:100%;font-size:16px;border:1px solid var(--line);border-radius:12
 
 <div id="toast" role="status" hidden><span id="toast-t"></span><button id="undo">Batalkan</button></div>
 
-<script type="module" src="app.js?v=d2e7bec655"></script>
+<script type="module" src="app.js?v=df806c34db"></script>
 </body>
 </html>
