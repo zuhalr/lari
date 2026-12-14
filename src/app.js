@@ -13,7 +13,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 // ---- Rencana latihan (sama dengan spreadsheet "Jadwal lari pemula 8 minggu") ----
 const R = (a, b, n) => 'Lari ' + a + ' menit + jalan ' + b + ' menit, ulangi ' + n + '×';
 const RUN = [[R(1, 2, 8), 34], [R(1, 2, 10), 40], [R(2, '1,5', 8), 38], [R(2, '1,5', 8), 38], [R(5, 1, 5), 40], [R(5, 1, 5), 40], [R(10, 1, 3), 43], [R(15, 1, 2), 42]];
-const EX = (n, a) => n + ' set: Squat ' + a[0] + ' · Lunge ' + a[1] + '/kaki · Glute bridge ' + a[2] + ' · Calf raise ' + a[3] + ' · Plank ' + a[4] + ' detik · Side plank ' + a[5] + ' detik/sisi';
+const EX = (n, a) => n + ' set: Squat ' + a[0] + ' · Lunge ' + a[1] + '/kaki · Calf raise ' + a[3] + ' · Glute bridge ' + a[2] + ' · Plank ' + a[4] + ' detik · Side plank ' + a[5] + ' detik/sisi';
 const A = EX(2, [10, 8, 12, 15, 20, 15]), B = EX(2, [12, 10, 15, 15, 30, 20]), C = EX(3, [12, 10, 15, 15, 30, 20]), D = EX(3, [15, 12, 15, 20, 40, 25]);
 const STR = [A, A, B, B, C, C, D, D];
 const S = [];
@@ -51,19 +51,6 @@ const MOVES = [
     avoid: 'badan membungkuk ke depan atau lutut depan masuk ke dalam.',
   },
   {
-    id: 'bridge', lab: [70, 182], name: 'Glute bridge', aka: 'angkat pinggul', otot: 'Bokong, paha belakang, dan punggung bawah', target: '12–15 kali',
-    poses: [
-      { l: [[116, 112, 104, 112, 94, 88, 76, 108, 42, 108], [42, 108, 58, 111, 74, 112]], h: [30, 104] },
-      { l: [[224, 112, 213, 111, 209, 84, 183, 95, 152, 108], [152, 108, 168, 111, 184, 112]], h: [140, 104] },
-    ], arrow: [104, 62, 136, 62], up: [183, 84, 66],
-    steps: [
-      'Berbaring telentang, lutut ditekuk, telapak kaki menapak lantai selebar pinggul, tangan di samping badan.',
-      'Kencangkan bokong lalu angkat pinggul sampai bahu, pinggul, dan lutut membentuk garis lurus.',
-      'Tahan 1–2 detik di atas, lalu turunkan perlahan.',
-    ],
-    avoid: 'punggung melengkung berlebihan saat di atas. Yang bekerja bokong, bukan punggung.',
-  },
-  {
     id: 'calf', lab: [62, 176], name: 'Calf raise', aka: 'jinjit', otot: 'Betis, untuk dorongan kaki saat lari', target: '15–20 kali',
     poses: [
       { l: [[56, 112, 72, 112], [60, 110, 60, 84, 60, 58, 60, 24], [60, 26, 60, 44, 60, 60]], h: [60, 11] },
@@ -75,6 +62,19 @@ const MOVES = [
       'Turunkan tumit perlahan sampai menapak lagi.',
     ],
     avoid: 'memantul cepat-cepat. Gerakan naik dan turun sama-sama pelan.',
+  },
+  {
+    id: 'bridge', lab: [70, 182], name: 'Glute bridge', aka: 'angkat pinggul', otot: 'Bokong, paha belakang, dan punggung bawah', target: '12–15 kali',
+    poses: [
+      { l: [[116, 112, 104, 112, 94, 88, 76, 108, 42, 108], [42, 108, 58, 111, 74, 112]], h: [30, 104] },
+      { l: [[224, 112, 213, 111, 209, 84, 183, 95, 152, 108], [152, 108, 168, 111, 184, 112]], h: [140, 104] },
+    ], arrow: [104, 62, 136, 62], up: [183, 84, 66],
+    steps: [
+      'Berbaring telentang, lutut ditekuk, telapak kaki menapak lantai selebar pinggul, tangan di samping badan.',
+      'Kencangkan bokong lalu angkat pinggul sampai bahu, pinggul, dan lutut membentuk garis lurus.',
+      'Tahan 1–2 detik di atas, lalu turunkan perlahan.',
+    ],
+    avoid: 'punggung melengkung berlebihan saat di atas. Yang bekerja bokong, bukan punggung.',
   },
   {
     id: 'plank', lab: [120], tf: 'translate(-70,-41) scale(1.35)', name: 'Plank', aka: 'papan', otot: 'Perut dan punggung (core), menjaga postur saat lari', target: 'tahan 20–40 detik',
